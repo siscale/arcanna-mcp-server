@@ -217,6 +217,25 @@ def test_update_agentic_workflow_keeps_the_stored_flags():
     assert body["settings"] == {"a": 1} and body["source_code"] == "code" and body["id"] == "w1"
 
 
+@pytest.mark.parametrize("tool_name, kwargs", [
+    ("run_agentic_workflow", {"workflow_id": "w1", "workflow_input": "hi"}),
+    ("test_agentic_workflow", {"workflow_input": "hi", "source_code": "code"}),
+])
+def test_session_creating_tools_send_run_by_and_run_from(tool_name, kwargs):
+    # given
+    from arcanna_mcp_server.agents.tools import workflows
+    mocked = AsyncMock(return_value={"session_id": "s1"})
+
+    # when
+    with patch.object(workflows, "call", mocked):
+        asyncio.run(getattr(workflows, tool_name)(**kwargs))
+
+    # then
+    body = mocked.call_args[1]["json"]
+    assert body["run_by"] == tool_name
+    assert body["run_from"] == "arcanna_mcp_server"
+
+
 @pytest.mark.parametrize("workflow_id", ["12", 12, "a1b2"])
 def test_string_ids_survive_mcp_argument_decoding(workflow_id):
     # given

@@ -10,6 +10,7 @@ BASE = "/api/v1/agents-workflow"
 HITL_TOOL_NAME = "request_human_input"
 LAST_EVENTS = 5
 CONTENT_LIMIT = 2000
+RUN_FROM = "arcanna_mcp_server"  # match the WorkflowRunFrom.ARCANNA_MCP_SERVER
 
 
 class EnvVariable(BaseModel):
@@ -136,7 +137,8 @@ async def run_agentic_workflow(
     session_id, then answer_workflow_decision, then call this again with that
     session_id and no input. To try unsaved code use test_agentic_workflow."""
     return await call('POST', f"{BASE}/run/{workflow_id}", service=AGENTS, json={
-        "input": workflow_input, "wait_for_completion": True, "session_id": session_id})
+        "input": workflow_input, "wait_for_completion": True, "session_id": session_id,
+        "run_by": run_agentic_workflow.__name__, "run_from": RUN_FROM})
 
 
 @handle_exceptions
@@ -155,7 +157,8 @@ async def test_agentic_workflow(
     handled as in run_agentic_workflow."""
     return await call('POST', f"{BASE}/test/run", service=AGENTS, json={
         "user_input": workflow_input, "wait_for_completion": True, "source_code": source_code,
-        "session_id": session_id, "env_variables": _env(env_variables)})
+        "session_id": session_id, "env_variables": _env(env_variables),
+        "run_by": test_agentic_workflow.__name__, "run_from": RUN_FROM})
 
 
 @handle_exceptions
