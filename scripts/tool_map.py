@@ -26,12 +26,14 @@ TOOLS = {
     "get_job_status": _core("jobs", "v2_get_job_status"),
     "get_job_input_state": _core("jobs", "v2_get_input_integration_state"),
     "reset_job_input_state": _core("jobs", "v2_reset_input_integration_state"),
+    "preview_training_config_validation": _core("jobs", "v2_build_training_config_validation_configurations"),
     "submit_training_config_validation": _core("jobs", "v2_create_training_config_validation"),
     "get_training_config_validation": _core("jobs", ops=["v2_get_latest_training_config_validation",
                                                          "v2_get_training_config_validation"],
                                             scopes=["read:job_metrics"]),
     "list_training_config_validations": _core("jobs", "v2_list_training_config_validations"),
     "cancel_training_config_validation": _core("jobs", "v2_cancel_training_config_validation"),
+    "resume_training_config_validation": _core("jobs", "v2_resume_training_config_validation"),
 
     # core / resources
     "search_integrations": _core("resources", ops=["v2_get_resources", "v2_get_integration_metadata"],
