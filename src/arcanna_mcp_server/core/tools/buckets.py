@@ -79,10 +79,24 @@ async def query_buckets(
 
 @handle_exceptions
 @requires_scope('read:event_query')
-async def get_bucket(job_id: JobId, bucket_id: BucketId) -> Any:
+async def get_bucket(
+        job_id: JobId,
+        bucket_id: BucketId,
+        include_similar_buckets: Annotated[bool, Field(
+            description="Also return the most similar buckets, under similar_buckets. Null when the job is not a"
+                        " Decision Intelligence job or the lookup fails.")] = False,
+        include_feedback_audit_logs: Annotated[bool, Field(
+            description="Also return the feedback changes on the bucket, newest first, under"
+                        " feedback_audit_logs.")] = False,
+) -> Any:
     """Read one bucket in full: shared feature values (decision_points), analyst consensus, model decision,
-    state, consensus_overwritten and is_old_model_decision (true when an older model scored it)."""
-    return await call('GET', f"/api/v2/buckets/{job_id}/{bucket_id}")
+    state, consensus_overwritten and is_old_model_decision (true when an older model scored it).
+
+    The include flags add its similar buckets and its feedback history in the same call. For similar buckets
+    alone use get_similar_buckets."""
+    return await call('GET', f"/api/v2/buckets/{job_id}/{bucket_id}", params={
+        "include_similar_buckets": include_similar_buckets,
+        "include_feedback_audit_logs": include_feedback_audit_logs})
 
 
 @handle_exceptions

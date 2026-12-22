@@ -266,3 +266,20 @@ def test_nested_string_fields_take_numbers():
 
     # then
     assert mocked.call_args[1]["json"]["env_variables"][0]["value"] == "8080"
+
+
+@pytest.mark.parametrize("flags, expected_params", [
+    ({}, {"include_similar_buckets": False, "include_feedback_audit_logs": False}),
+    ({"include_similar_buckets": True}, {"include_similar_buckets": True, "include_feedback_audit_logs": False}),
+    ({"include_feedback_audit_logs": True}, {"include_similar_buckets": False, "include_feedback_audit_logs": True}),
+])
+def test_get_bucket_sends_the_include_flags(flags, expected_params):
+    # given
+    from arcanna_mcp_server.core.tools import buckets
+
+    # when
+    with patch.object(buckets, "call", AsyncMock(return_value={})) as mocked:
+        asyncio.run(buckets.get_bucket(job_id=1, bucket_id="b1", **flags))
+
+    # then
+    assert mocked.call_args[1]["params"] == expected_params
