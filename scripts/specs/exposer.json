@@ -245,6 +245,42 @@
     "title": "ApiKeyProperties",
     "type": "object"
    },
+   "ApiKeyResource": {
+    "properties": {
+     "depends_on": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": [],
+      "description": "Keys of resources in this request to apply before this one. When no resource sets it, API keys are applied first, then integrations, then pipelines.",
+      "title": "Depends On"
+     },
+     "properties": {
+      "$ref": "#/components/schemas/ApiKeyProperties",
+      "description": "API key definition."
+     },
+     "type": {
+      "const": "api_key",
+      "description": "Resource type discriminator.",
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "properties"
+    ],
+    "title": "ApiKeyResource",
+    "type": "object"
+   },
    "ApiKeyType": {
     "enum": [
      "input",
@@ -5613,6 +5649,38 @@
     "title": "GetModelMetricsResponse",
     "type": "object"
    },
+   "GetResponse": {
+    "properties": {
+     "reasoning": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ReasoningModel"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Why the event got its decision, with its own `processing_status`: `processing` while it is being generated, `finished` once done. `error` is set when generation failed. Every field but `entity_id` is null when none was generated for the event."
+     },
+     "summarization": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SummarizationModel"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Natural-language summary of the event, with its own `processing_status` and `error`, which work the same way as for `reasoning`."
+     }
+    },
+    "required": [
+     "reasoning",
+     "summarization"
+    ],
+    "title": "GetResponse",
+    "type": "object"
+   },
    "GraphDataDeleteRequest": {
     "additionalProperties": false,
     "properties": {
@@ -8339,6 +8407,42 @@
     "title": "GraphQueryResponse",
     "type": "object"
    },
+   "GraphResource": {
+    "properties": {
+     "depends_on": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": [],
+      "description": "Keys of resources in this request to apply before this one. When no resource sets it, API keys are applied first, then integrations, then pipelines.",
+      "title": "Depends On"
+     },
+     "properties": {
+      "$ref": "#/components/schemas/GraphProperties",
+      "description": "Graph definition."
+     },
+     "type": {
+      "const": "graph",
+      "description": "Resource type discriminator.",
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "properties"
+    ],
+    "title": "GraphResource",
+    "type": "object"
+   },
    "GraphSettingsRequest": {
     "examples": [
      {
@@ -8924,6 +9028,42 @@
      "title"
     ],
     "title": "IntegrationProperties",
+    "type": "object"
+   },
+   "IntegrationResource": {
+    "properties": {
+     "depends_on": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": [],
+      "description": "Keys of resources in this request to apply before this one. When no resource sets it, API keys are applied first, then integrations, then pipelines.",
+      "title": "Depends On"
+     },
+     "properties": {
+      "$ref": "#/components/schemas/IntegrationProperties",
+      "description": "Integration definition."
+     },
+     "type": {
+      "const": "integration",
+      "description": "Resource type discriminator.",
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "properties"
+    ],
+    "title": "IntegrationResource",
     "type": "object"
    },
    "IntegrationRoles": {
@@ -10091,6 +10231,42 @@
      "pipeline_integrations"
     ],
     "title": "JobProperties",
+    "type": "object"
+   },
+   "JobResource": {
+    "properties": {
+     "depends_on": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": [],
+      "description": "Keys of resources in this request to apply before this one. When no resource sets it, API keys are applied first, then integrations, then pipelines.",
+      "title": "Depends On"
+     },
+     "properties": {
+      "$ref": "#/components/schemas/JobProperties",
+      "description": "Pipeline definition."
+     },
+     "type": {
+      "const": "job",
+      "description": "Resource type discriminator.",
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "properties"
+    ],
+    "title": "JobResource",
     "type": "object"
    },
    "JobRunState": {
@@ -14804,6 +14980,61 @@
     "title": "RawEventResponse",
     "type": "object"
    },
+   "ReasoningModel": {
+    "properties": {
+     "entity_id": {
+      "description": "ID of the event.",
+      "title": "Entity Id",
+      "type": "string"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Why generation failed. `null` otherwise.",
+      "title": "Error"
+     },
+     "processing_status": {
+      "anyOf": [
+       {
+        "enum": [
+         "processing",
+         "finished"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "`processing` while the text is being generated, `finished` once it is done.",
+      "title": "Processing Status"
+     },
+     "text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The generated text. `null` until it is generated.",
+      "title": "Text"
+     }
+    },
+    "required": [
+     "entity_id",
+     "processing_status"
+    ],
+    "title": "ReasoningModel",
+    "type": "object"
+   },
    "ReprocessBucketsModelRequest": {
     "properties": {
      "buckets_ids": {
@@ -15069,6 +15300,221 @@
      }
     },
     "title": "RequireAttentionCounts",
+    "type": "object"
+   },
+   "ResourceInfo": {
+    "properties": {
+     "internal_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "description": "Internal id of the resource.",
+      "examples": [
+       1316
+      ],
+      "title": "Internal Id"
+     },
+     "resource_name": {
+      "description": "The identifier the resource had in the request's `resources` object.",
+      "examples": [
+       "Job from REST API"
+      ],
+      "title": "Resource Name",
+      "type": "string"
+     },
+     "title": {
+      "description": "Title the resource is saved under (the name, for an API key).",
+      "examples": [
+       "Job from REST API"
+      ],
+      "title": "Title",
+      "type": "string"
+     },
+     "type": {
+      "description": "Resource type: `api_key`, `integration`, `job` (a pipeline) or `graph`.",
+      "examples": [
+       "job"
+      ],
+      "title": "Type",
+      "type": "string"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Where to find the resource in the Arcanna web interface.",
+      "examples": [
+       "https://<your-arcanna-host>/pipelines-flows/1316"
+      ],
+      "title": "Url"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The API key's secret, for `api_key` resources, also when the key already existed. Store it safely: clients that send events with the key use this value, not the name.",
+      "examples": [
+       "<API_KEY_VALUE>"
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "type",
+     "resource_name",
+     "title",
+     "internal_id"
+    ],
+    "title": "ResourceInfo",
+    "type": "object"
+   },
+   "ResourcesRequest": {
+    "properties": {
+     "resources": {
+      "additionalProperties": {
+       "discriminator": {
+        "mapping": {
+         "api_key": "#/components/schemas/ApiKeyResource",
+         "graph": "#/components/schemas/GraphResource",
+         "integration": "#/components/schemas/IntegrationResource",
+         "job": "#/components/schemas/JobResource"
+        },
+        "propertyName": "type"
+       },
+       "oneOf": [
+        {
+         "$ref": "#/components/schemas/ApiKeyResource"
+        },
+        {
+         "$ref": "#/components/schemas/IntegrationResource"
+        },
+        {
+         "$ref": "#/components/schemas/JobResource"
+        },
+        {
+         "$ref": "#/components/schemas/GraphResource"
+        }
+       ]
+      },
+      "default": {},
+      "description": "Resources to create or update, keyed by identifiers you choose. Arcanna doesn't store the identifiers: depends_on and pipeline_integrations[].title can refer to them, and the response reports each resource under its identifier as resource_name.",
+      "examples": [
+       {
+        "Elasticsearch from REST API": {
+         "properties": {
+          "integration_type": "Elasticsearch",
+          "parameters": {
+           "hosts": "<ELASTICSEARCH_HOST>",
+           "password": "<ELASTICSEARCH_PASSWORD>",
+           "port": 9200,
+           "schema": "https",
+           "user": "elastic"
+          },
+          "title": "Elasticsearch from REST API"
+         },
+         "type": "integration"
+        },
+        "Job from REST API": {
+         "properties": {
+          "advanced_settings": {
+           "custom_labels": [
+            {
+             "hex_color": "#a83232",
+             "name": "Important"
+            },
+            {
+             "hex_color": "#030bff",
+             "name": "Discard"
+            },
+            {
+             "hex_color": "#ffcd03",
+             "name": "Potential risk"
+            }
+           ]
+          },
+          "category": "Decision intelligence",
+          "decision_point_preprocessors": {
+           "suricata.eve.alert.category": "default_preprocessor"
+          },
+          "decision_points": [
+           "suricata.eve.alert.category",
+           "suricata.eve.alert.signature"
+          ],
+          "description": "This is a sample job",
+          "pipeline_integrations": [
+           {
+            "enabled": true,
+            "integration_type": "input",
+            "parameters": {
+             "batch_size": 150,
+             "index_pattern": "filebeat-suricata-test"
+            },
+            "title": "Elasticsearch from REST API"
+           },
+           {
+            "enabled": true,
+            "integration_type": "output",
+            "parameters": {},
+            "title": "Elasticsearch from REST API"
+           }
+          ],
+          "title": "Job from REST API"
+         },
+         "type": "job"
+        }
+       }
+      ],
+      "title": "Resources",
+      "type": "object"
+     }
+    },
+    "title": "ResourcesRequest",
+    "type": "object"
+   },
+   "ResourcesResponse": {
+    "properties": {
+     "created": {
+      "default": [],
+      "description": "Resources the request created.",
+      "items": {
+       "$ref": "#/components/schemas/ResourceInfo"
+      },
+      "title": "Created",
+      "type": "array"
+     },
+     "request": {
+      "$ref": "#/components/schemas/RequestDetails",
+      "default": {
+       "status": "OK"
+      },
+      "description": "Outcome of the request."
+     },
+     "updated": {
+      "default": [],
+      "description": "Resources that already existed and were updated. An existing API key is reported here unchanged; with `force_recreate` it is rotated and reported under `created`.",
+      "items": {
+       "$ref": "#/components/schemas/ResourceInfo"
+      },
+      "title": "Updated",
+      "type": "array"
+     }
+    },
+    "title": "ResourcesResponse",
     "type": "object"
    },
    "RoleDoc": {
@@ -16189,6 +16635,61 @@
      }
     },
     "title": "Summarization",
+    "type": "object"
+   },
+   "SummarizationModel": {
+    "properties": {
+     "entity_id": {
+      "description": "ID of the event.",
+      "title": "Entity Id",
+      "type": "string"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Why generation failed. `null` otherwise.",
+      "title": "Error"
+     },
+     "processing_status": {
+      "anyOf": [
+       {
+        "enum": [
+         "processing",
+         "finished"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "`processing` while the text is being generated, `finished` once it is done.",
+      "title": "Processing Status"
+     },
+     "text": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The generated text. `null` until it is generated.",
+      "title": "Text"
+     }
+    },
+    "required": [
+     "entity_id",
+     "processing_status"
+    ],
+    "title": "SummarizationModel",
     "type": "object"
    },
    "TimeSavedConfiguration": {
@@ -18307,6 +18808,117 @@
     ],
     "x-arcanna-scopes": [
      "write:event_feedback"
+    ]
+   }
+  },
+  "/api/v1/events/{job_id}/{event_id}/get_summarization_reasoning": {
+   "get": {
+    "deprecated": true,
+    "description": "Returns the summary and the reasoning that an LLM wrote for an event, each with its processing status. They are empty until Arcanna generates them for the event.",
+    "operationId": "v1_get_summarization_reasoning",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "job_id",
+      "required": true,
+      "schema": {
+       "description": "ID of the pipeline.",
+       "examples": [
+        123
+       ],
+       "title": "Job Id",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "ID of the event, as returned when you sent it.",
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "description": "ID of the event, as returned when you sent it.",
+       "examples": [
+        "15427818711674"
+       ],
+       "title": "Event Id",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Name of the pipeline storage that holds the event. Needed only when more than one storage is open to the API key: all of the pipeline's storages for a management key, or the storages whose input integration uses the key for an input key.",
+      "in": "query",
+      "name": "storage_name",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Name of the pipeline storage that holds the event. Needed only when more than one storage is open to the API key: all of the pipeline's storages for a management key, or the storages whose input integration uses the key for an input key.",
+       "title": "Storage Name"
+      }
+     },
+     {
+      "description": "Arcanna API key",
+      "in": "header",
+      "name": "X-Arcanna-Api-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Arcanna API key",
+       "title": "X-Arcanna-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GetResponse",
+         "title": "Response V1 Get Summarization Reasoning"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "No event has this `event_id` in the pipeline, or more than one storage matches the API key and `storage_name` is missing."
+     },
+     "403": {
+      "description": "The event is in a storage that the API key, or `storage_name`, doesn't select."
+     },
+     "404": {
+      "description": "No pipeline has this `job_id`, or none of its input integrations matches the API key or `storage_name`."
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get an event's summary and reasoning",
+    "tags": [
+     "Input/Event explanations"
+    ],
+    "x-arcanna-scopes": [
+     "read:event_summary"
     ]
    }
   },
@@ -21013,6 +21625,113 @@
     ],
     "x-arcanna-scopes": [
      "read:event_query"
+    ]
+   }
+  },
+  "/api/v2/events/{job_id}/{event_id}/explanation": {
+   "post": {
+    "deprecated": true,
+    "description": "Returns the natural-language summary of the event and the reasoning behind the decision made on it, each with its own processing status because they are generated separately and either may still be pending or have failed. Check those statuses before treating empty text as an absence of reasoning.",
+    "operationId": "v2_get_event_explanation",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "job_id",
+      "required": true,
+      "schema": {
+       "description": "ID of the pipeline.",
+       "examples": [
+        123
+       ],
+       "title": "Job Id",
+       "type": "integer"
+      }
+     },
+     {
+      "description": "Id of the event, as returned in the event_id field of query results.",
+      "in": "path",
+      "name": "event_id",
+      "required": true,
+      "schema": {
+       "description": "Id of the event, as returned in the event_id field of query results.",
+       "title": "Event Id",
+       "type": "string"
+      }
+     },
+     {
+      "description": "Name of the pipeline storage holding the event. Omit it when the pipeline has one storage; otherwise the most recent event with this id is used.",
+      "in": "query",
+      "name": "storage_name",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Name of the pipeline storage holding the event. Omit it when the pipeline has one storage; otherwise the most recent event with this id is used.",
+       "title": "Storage Name"
+      }
+     },
+     {
+      "description": "Arcanna API key",
+      "in": "header",
+      "name": "X-Arcanna-Api-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Arcanna API key",
+       "title": "X-Arcanna-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GetResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "The API key can access more than one storage of this pipeline and `storage_name` is omitted, or the event does not exist."
+     },
+     "403": {
+      "description": "The event is in a different storage than the one selected."
+     },
+     "404": {
+      "description": "The pipeline does not exist, or no storage the API key can access matches `storage_name`."
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get the AI summary and reasoning for an event",
+    "tags": [
+     "Management/Events"
+    ],
+    "x-arcanna-scopes": [
+     "read:event_summary"
     ]
    }
   },
@@ -27750,6 +28469,323 @@
      }
     },
     "summary": "Delete a resource",
+    "tags": [
+     "Management/Resources"
+    ],
+    "x-arcanna-scopes": []
+   },
+   "get": {
+    "deprecated": true,
+    "description": "Returns a JSON array of resources as Arcanna stores them, each with a `type` field: every resource, the resources of one `resource_type`, or the single one matching `id` or `title`. Without `id` or `title`, pipelines (`job`) come back without their `pipeline_integrations`: filter by `id` or `title` to get a pipeline's full definition. Integration passwords come back masked as `******`. Workflows aren't returned here.\n\n`read:resources` is checked for `resource_type`, or for every resource type when you omit it.\n\n**Deprecated**: use `GET /api/v2/resources/iac/export` instead.",
+    "operationId": "v2_get_resources",
+    "parameters": [
+     {
+      "description": "Resource type to return. Omit it to return resources of every type. `workflow` isn't supported here: export workflows with `GET /api/v2/resources/iac/export`.",
+      "in": "query",
+      "name": "resource_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/ExportableResourceType"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Resource type to return. Omit it to return resources of every type. `workflow` isn't supported here: export workflows with `GET /api/v2/resources/iac/export`.",
+       "examples": [
+        "job"
+       ],
+       "title": "Resource Type"
+      }
+     },
+     {
+      "description": "Return only the resource with this exact title (the name, for an API key or graph; API keys are looked up among your own). Ignored when `id` is given.",
+      "in": "query",
+      "name": "title",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Return only the resource with this exact title (the name, for an API key or graph; API keys are looked up among your own). Ignored when `id` is given.",
+       "examples": [
+        "Alert Triage"
+       ],
+       "title": "Title"
+      }
+     },
+     {
+      "description": "Return only the resource with this internal id.",
+      "in": "query",
+      "name": "id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Return only the resource with this internal id.",
+       "examples": [
+        "1316"
+       ],
+       "title": "Id"
+      }
+     },
+     {
+      "description": "Arcanna API key",
+      "in": "header",
+      "name": "X-Arcanna-Api-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Arcanna API key",
+       "title": "X-Arcanna-Api-Key"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "example": [
+         {
+          "id": 1235,
+          "integration_type": "Elasticsearch",
+          "parameters": {
+           "hosts": "<ELASTICSEARCH_HOST>",
+           "password": "******",
+           "port": 9200,
+           "schema": "https",
+           "user": "elastic"
+          },
+          "title": "Elasticsearch from REST API",
+          "type": "integration"
+         }
+        ],
+        "schema": {}
+       }
+      },
+      "description": "The matching resources. Their fields depend on the resource type."
+     },
+     "400": {
+      "description": "`resource_type` isn't supported, or the API key lacks `read:resources` for one of the resource types involved."
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List resources",
+    "tags": [
+     "Management/Resources"
+    ],
+    "x-arcanna-scopes": []
+   },
+   "post": {
+    "deprecated": true,
+    "description": "Creates or updates a set of API keys, integrations, pipelines (`job`) and graphs in one request. `resources` maps identifiers you choose to resource definitions; Arcanna doesn't store the identifiers, but `depends_on` and a pipeline's `pipeline_integrations` can refer to them, and the response reports each resource under its identifier as `resource_name`. Resources are matched to saved ones by title (name, for API keys and graphs). Every resource is validated before any is written.\n\nWhen a resource with the same title already exists, the request is rejected and nothing changes, unless `overwrite` is `true`: then existing resources are updated in place. When you update a pipeline, read its current definition first and keep the values you don't mean to change: each field says whether omitting it keeps the saved value.\n\n`write:resources` is checked for the type of every resource in the request, so a key restricted to some resource types can't write the others.\n\n**Deprecated**: use `POST /api/v2/resources/iac` instead.",
+    "operationId": "v2_upsert_resources",
+    "parameters": [
+     {
+      "description": "When false, the request is rejected and nothing changes if any resource title already exists. Set it to true to update existing resources in place.",
+      "in": "query",
+      "name": "overwrite",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "When false, the request is rejected and nothing changes if any resource title already exists. Set it to true to update existing resources in place.",
+       "title": "Overwrite",
+       "type": "boolean"
+      }
+     },
+     {
+      "description": "Arcanna API key",
+      "in": "header",
+      "name": "X-Arcanna-Api-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Arcanna API key",
+       "title": "X-Arcanna-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResourcesRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "example": {
+         "created": [
+          {
+           "internal_id": 1235,
+           "resource_name": "Elasticsearch from REST API",
+           "title": "Elasticsearch from REST API",
+           "type": "integration",
+           "url": "https://<your-arcanna-host>/integrations/1235/edit"
+          },
+          {
+           "internal_id": 1316,
+           "resource_name": "Job from REST API",
+           "title": "Job from REST API",
+           "type": "job",
+           "url": "https://<your-arcanna-host>/pipelines-flows/1316"
+          }
+         ],
+         "request": {
+          "status": "OK"
+         },
+         "updated": []
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ResourcesResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "The request is invalid and nothing was written: a resource failed validation (several problems with one pipeline come back in `request.reason_details`), `depends_on` forms a cycle, or the API key lacks `write:resources` for one of the resource types involved. Also returned when writing a resource fails. With `overwrite` false, also returned when a resource with the same title already exists."
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create or update resources",
+    "tags": [
+     "Management/Resources"
+    ],
+    "x-arcanna-scopes": []
+   },
+   "put": {
+    "deprecated": true,
+    "description": "Creates or updates a set of resources like `POST /api/v2/resources` with `overwrite=true`: a resource whose title (name, for an API key or graph) already exists is updated in place, and the others are created. The request body is the same.\n\n`write:resources` is checked for the type of every resource in the request, so a key restricted to some resource types can't write the others.\n\n**Deprecated**: use `POST /api/v2/resources/iac` instead.",
+    "operationId": "v2_update",
+    "parameters": [
+     {
+      "description": "Arcanna API key",
+      "in": "header",
+      "name": "X-Arcanna-Api-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Arcanna API key",
+       "title": "X-Arcanna-Api-Key"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResourcesRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "example": {
+         "created": [
+          {
+           "internal_id": 1235,
+           "resource_name": "Elasticsearch from REST API",
+           "title": "Elasticsearch from REST API",
+           "type": "integration",
+           "url": "https://<your-arcanna-host>/integrations/1235/edit"
+          },
+          {
+           "internal_id": 1316,
+           "resource_name": "Job from REST API",
+           "title": "Job from REST API",
+           "type": "job",
+           "url": "https://<your-arcanna-host>/pipelines-flows/1316"
+          }
+         ],
+         "request": {
+          "status": "OK"
+         },
+         "updated": []
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ResourcesResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "400": {
+      "description": "The request is invalid and nothing was written: a resource failed validation (several problems with one pipeline come back in `request.reason_details`), `depends_on` forms a cycle, or the API key lacks `write:resources` for one of the resource types involved. Also returned when writing a resource fails."
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update resources",
     "tags": [
      "Management/Resources"
     ],
