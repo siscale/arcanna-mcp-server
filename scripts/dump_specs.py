@@ -43,6 +43,10 @@ def _build(which: str) -> FastAPI:
 
 def main(which: str) -> None:
     app = _build(which)
+    # The backend hides deprecated routes from its public docs but still serves them, and some tools call them.
+    for route in app.routes:
+        if isinstance(route, APIRoute) and route.deprecated:
+            route.include_in_schema = True
     spec = app.openapi()
     for route in app.routes:
         if not isinstance(route, APIRoute):
